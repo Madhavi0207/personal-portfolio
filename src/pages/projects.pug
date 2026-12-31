@@ -1,10 +1,33 @@
 extends ../layouts/base.pug
 
 block config
-    - var title = "Modern Business - Start Bootstrap Template"
+    - var title = "Projects - Madhavi Paudel"
     - var bodyClass = 'd-flex flex-column h-100 bg-light'
 
 block content
+    -
+        var projects = [
+            { name: 'OrangeHRM – Playwright Automation Suite', meta: 'Personal Project | 2026', url: '', points: [
+                'Developed an end-to-end UI automation suite in Playwright and TypeScript covering login and Admin user management (add, search, edit, delete, and no-results scenarios).',
+                'Designed a maintainable framework using the Page Object Model, reusable page classes, and custom fixtures.',
+                'Generated unique test data for reliable, repeatable, data-driven runs.',
+                'Configured reporting and failure evidence: HTML/JSON reports, traces, screenshots, and video.'
+            ] },
+            { name: 'API Automation – Restful-Booker', meta: 'Personal Project | 2026', url: 'https://github.com/Madhavi0207/APIautomation', points: [
+                'Built an API test automation project for the Restful-Booker practice API using Playwright and JavaScript.',
+                'Organized tests in a dedicated test folder with JSON data files and a Playwright configuration.',
+                'Included a GitHub Actions workflow for running the tests through CI.'
+            ] },
+            { name: 'Sign-Up Flow Automation', meta: 'Vrit Technologies QA Task | 2026', url: 'https://github.com/Madhavi0207/Vrit_QA_takeawayTask', points: [
+                'Automated an agency registration workflow using Playwright, Cucumber (BDD), TypeScript, and the Page Object Model.',
+                'Validated forms, document upload, and business profile creation through structured, data-driven Gherkin scenarios.'
+            ] },
+            { name: '4ga Boards – BDD Test Automation Suite', meta: 'Jankari Tech | 2026', url: '', points: [
+                'Contributed to a BDD end-to-end test suite for an open-source kanban application using Playwright, Cucumber.js, and TypeScript.',
+                'Wrote Gherkin scenarios for admin login and card editing using page objects and shared test context.'
+            ] }
+        ]
+
     // Projects Section
     section.py-5
         .container.px-5.mb-5
@@ -12,26 +35,17 @@ block content
                 h1.display-5.fw-bolder.mb-0
                     span.text-gradient.d-inline Projects
             .row.gx-5.justify-content-center
-
                 .col-lg-11.col-xl-9.col-xxl-8
-
-                    // Project Card 1
-                    .card.overflow-hidden.shadow.rounded-4.border-0.mb-5
-                        .card-body.p-0
-                            .d-flex.align-items-center
-                                .p-5
-                                    h2.fw-bolder Project Name 1
-                                    p Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius at enim eum illum aperiam placeat esse? Mollitia omnis minima saepe recusandae libero, iste ad asperiores! Explicabo commodi quo itaque! Ipsam!
-                                img.img-fluid(src='https://dummyimage.com/300x400/343a40/6c757d', alt='...')
-
-                    // Project Card 2
-                    .card.overflow-hidden.shadow.rounded-4.border-0
-                        .card-body.p-0
-                            .d-flex.align-items-center
-                                .p-5
-                                    h2.fw-bolder Project Name 2
-                                    p Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius at enim eum illum aperiam placeat esse? Mollitia omnis minima saepe recusandae libero, iste ad asperiores! Explicabo commodi quo itaque! Ipsam!
-                                img.img-fluid(src='https://dummyimage.com/300x400/343a40/6c757d', alt='...')
+                    each p in projects
+                        .card.overflow-hidden.shadow.rounded-4.border-0.mb-5
+                            .card-body.p-5
+                                h2.fw-bolder= p.name
+                                .small.text-muted.mb-3= p.meta
+                                ul
+                                    each point in p.points
+                                        li= point
+                                if p.url
+                                    a.fw-bolder(href=p.url) GitHub Repository
 
     // Call to action section
     section.py-5.bg-gradient-primary-to-secondary.text-white
