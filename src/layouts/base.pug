@@ -3,7 +3,6 @@ block config
 doctype html
 html(lang='en')
     head
-        include ../partials/chat-widget.pug
         include ../partials/analytics.pug
         meta(charset='utf-8')
         meta(name='viewport', content='width=device-width, initial-scale=1, shrink-to-fit=no')
@@ -13,11 +12,10 @@ html(lang='en')
         link(rel='icon', type='image/x-icon', href='assets/favicon.ico')
         include ../partials/styles.pug
     body(class=bodyClass)
-        noscript
-            iframe(src='https://www.googletagmanager.com/ns.html?id=GTM-KMLDWCKP', height='0', width='0', style='display:none;visibility:hidden')
         main.flex-shrink-0
             include ../partials/navbar.pug
             block content
         include ../partials/footer.pug
         include ../partials/scripts.pug
+        include ../partials/chat-widget.pug
         block scripts
